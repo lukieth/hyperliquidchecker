@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
-import html2canvas from "html2canvas";
+import { toPng, toBlob } from "html-to-image";
 import Card from "../components/Card";
 import { getFirstActivityTimestamp } from "../lib/hyperliquid";
 import { getTier, daysSince } from "../lib/tiers";
@@ -32,33 +32,22 @@ export default function Result() {
       .finally(() => setLoading(false));
   }, [address]);
 
-  async function captureCard(): Promise<HTMLCanvasElement | null> {
-    if (!cardRef.current) return null;
-    return html2canvas(cardRef.current, {
-      backgroundColor: null,
-      scale: 2,
-      useCORS: true,
-    });
-  }
-
   async function handleSave() {
-    const canvas = await captureCard();
-    if (!canvas) return;
+    if (!cardRef.current) return;
+    const dataUrl = await toPng(cardRef.current, { pixelRatio: 2 });
     const link = document.createElement("a");
     link.download = `hyperliquid-og-${handle}.png`;
-    link.href = canvas.toDataURL("image/png");
+    link.href = dataUrl;
     link.click();
   }
 
   async function handleCopy() {
-    const canvas = await captureCard();
-    if (!canvas) return;
-    canvas.toBlob((blob) => {
-      if (blob)
-        navigator.clipboard.write([
-          new ClipboardItem({ "image/png": blob }),
-        ]);
-    });
+    if (!cardRef.current) return;
+    const blob = await toBlob(cardRef.current, { pixelRatio: 2 });
+    if (blob)
+      navigator.clipboard.write([
+        new ClipboardItem({ "image/png": blob }),
+      ]);
   }
 
   function handleShare() {
