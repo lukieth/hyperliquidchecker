@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 import TierBar from "./TierBar";
 import { type Tier } from "../lib/tiers";
 
@@ -11,6 +11,8 @@ type CardProps = {
 
 const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ handle, days, tier, pfpUrl }, ref) => {
+    const [pfpError, setPfpError] = useState(false);
+
     return (
       <div
         ref={ref}
@@ -18,12 +20,19 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
       >
         {/* Top: PFP + info */}
         <div className="flex items-center gap-5 mb-8">
-          <img
-            src={pfpUrl}
-            alt={handle}
-            crossOrigin="anonymous"
-            className="w-16 h-16 rounded-full border-2 border-stone-700 object-cover"
-          />
+          {pfpError ? (
+            <div className="w-16 h-16 rounded-full border-2 border-stone-700 bg-stone-800 flex items-center justify-center text-stone-500 text-xl font-bold">
+              {handle.charAt(0).toUpperCase()}
+            </div>
+          ) : (
+            <img
+              src={pfpUrl}
+              alt={handle}
+              crossOrigin="anonymous"
+              onError={() => setPfpError(true)}
+              className="w-16 h-16 rounded-full border-2 border-stone-700 object-cover"
+            />
+          )}
           <div>
             <p className="text-stone-100 font-bold text-lg">@{handle}</p>
             <p className="text-stone-500 text-sm mt-1">
