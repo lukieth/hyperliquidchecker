@@ -2,7 +2,7 @@ import { forwardRef, useState } from "react";
 import TierBar from "./TierBar";
 import { type Tier } from "../lib/tiers";
 import logo from "../assets/logo.webp";
-import cardBg from "../assets/card-bg.jpeg";
+import cardBg from "../assets/card-bg.png";
 
 type CardProps = {
   handle: string;
@@ -26,7 +26,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
         <img
           src={cardBg}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-20"
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-black/50" />
 
