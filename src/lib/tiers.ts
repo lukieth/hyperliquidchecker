@@ -1,13 +1,14 @@
 export type Tier = {
-  label: "Noob" | "Intermediate" | "Veteran" | "OG";
+  label: "Noob" | "Regular" | "Veteran" | "OG";
   index: number;
+  color: string;
 };
 
 export const TIERS: Tier[] = [
-  { label: "Noob", index: 0 },
-  { label: "Intermediate", index: 1 },
-  { label: "Veteran", index: 2 },
-  { label: "OG", index: 3 },
+  { label: "Noob", index: 0, color: "#ef4444" },
+  { label: "Regular", index: 1, color: "#f97316" },
+  { label: "Veteran", index: 2, color: "#22c55e" },
+  { label: "OG", index: 3, color: "#eab308" },
 ];
 
 export function getTier(days: number): Tier {

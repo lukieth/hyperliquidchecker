@@ -40,7 +40,7 @@ export default function Landing() {
       <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4">
         <input
           type="text"
-          placeholder="@handle"
+          placeholder="X / Twitter @handle"
           value={handle}
           onChange={(e) => setHandle(e.target.value)}
           className="w-full bg-stone-950 border border-stone-800 rounded-lg px-4 py-3 text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-stone-600 transition-colors"

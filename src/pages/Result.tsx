@@ -34,7 +34,7 @@ export default function Result() {
 
   async function handleSave() {
     if (!cardRef.current) return;
-    const dataUrl = await toPng(cardRef.current, { pixelRatio: 2 });
+    const dataUrl = await toPng(cardRef.current, { pixelRatio: 2, backgroundColor: "#000" });
     const link = document.createElement("a");
     link.download = `hyperliquid-og-${handle}.png`;
     link.href = dataUrl;
@@ -43,7 +43,7 @@ export default function Result() {
 
   async function handleCopy() {
     if (!cardRef.current) return;
-    const blob = await toBlob(cardRef.current, { pixelRatio: 2 });
+    const blob = await toBlob(cardRef.current, { pixelRatio: 2, backgroundColor: "#000" });
     if (blob)
       navigator.clipboard.write([
         new ClipboardItem({ "image/png": blob }),
@@ -85,6 +85,10 @@ export default function Result() {
 
   return (
     <div className="min-h-screen bg-black flex flex-col items-center justify-center gap-8 px-4">
+      <p className="text-stone-100 text-2xl font-bold tracking-tight">
+        Happy HyperEVM Anniversary!
+      </p>
+
       <Card
         ref={cardRef}
         handle={handle}

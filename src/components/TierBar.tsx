@@ -8,9 +8,14 @@ export default function TierBar({ activeTier }: { activeTier: Tier }) {
           key={tier.index}
           className={`flex-1 py-2 rounded text-center text-xs font-semibold transition-all ${
             tier.index === activeTier.index
-              ? "bg-stone-100 text-black"
+              ? "text-black"
               : "bg-stone-800/50 text-stone-600"
           }`}
+          style={
+            tier.index === activeTier.index
+              ? { backgroundColor: activeTier.color }
+              : undefined
+          }
         >
           {tier.label}
         </div>
